@@ -198,10 +198,10 @@ export default function OperatorDashboardPage() {
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-semibold">Default Consultation Fee (BDT, 1000–5000)</label>
+                <label className="text-xs font-semibold">Default Consultation Fee (BDT, 500–5000)</label>
                 <input
                   type="number"
-                  min="1000"
+                  min="500"
                   max="5000"
                   required
                   value={form.consultationFee}
