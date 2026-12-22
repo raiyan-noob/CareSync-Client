@@ -134,34 +134,6 @@ export default function LoginPage() {
           </button>
         </form>
 
-        {/* Quick Demo Credential Buttons */}
-        <div className="bg-base-200/70 rounded-2xl p-3.5 space-y-2 border border-base-300">
-          <p className="text-xs font-semibold text-base-content/70">Quick Demo Accounts:</p>
-          <div className="grid grid-cols-3 gap-2">
-            <button
-              type="button"
-              onClick={() => fillDemoAccount("patient@caresync.com", "Patient@1234")}
-              className="btn btn-xs btn-outline rounded-lg"
-            >
-              Patient
-            </button>
-            <button
-              type="button"
-              onClick={() => fillDemoAccount("doctor@caresync.com", "Doctor@1234")}
-              className="btn btn-xs btn-outline rounded-lg"
-            >
-              Doctor
-            </button>
-            <button
-              type="button"
-              onClick={() => fillDemoAccount("admin@caresync.com", "Admin@1234")}
-              className="btn btn-xs btn-outline rounded-lg"
-            >
-              Admin
-            </button>
-          </div>
-        </div>
-
         <p className="text-center text-sm text-base-content/70">
           New to CareSync?{" "}
           <Link href="/register" className="text-teal-600 font-semibold hover:underline">
