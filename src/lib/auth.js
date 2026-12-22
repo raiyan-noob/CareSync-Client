@@ -1,10 +1,12 @@
 import dns from "node:dns";
+import dnsPromises from "node:dns/promises";
 import { betterAuth } from "better-auth";
 import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 
 // Ensure MongoDB Atlas SRV lookup resolves reliably on Windows networks
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
+dnsPromises.setServers(["8.8.8.8", "1.1.1.1"]);
 
 const mongoUri = process.env.MONGODB_URI || "mongodb://localhost:27017";
 const dbName = process.env.MONGODB_DB_NAME || "CareSync";
