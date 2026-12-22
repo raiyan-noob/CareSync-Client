@@ -8,6 +8,27 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-base-100 text-base-content antialiased;
+    @apply bg-base-100 text-base-content antialiased overflow-x-hidden;
   }
+}
+
+/* Subtle healthcare dot matrix background (adapts cleanly to light & dark mode) */
+.bg-medical-dots {
+  background-image: radial-gradient(color-mix(in srgb, currentColor 14%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Subtle architectural grid background */
+.bg-medical-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, currentColor 8%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, currentColor 8%, transparent) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Soft glass surface for hero badges and feature cards */
+.glass-surface {
+  background: color-mix(in srgb, var(--color-base-100) 78%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
