@@ -112,7 +112,7 @@ export default function DoctorCard({ doctor }) {
       <div className="px-5 py-3.5 bg-base-200/60 border-t border-base-300 flex items-center justify-between gap-3">
         <div>
           <span className="text-[11px] text-base-content/60 block">Consultation Fee</span>
-          <span className="text-lg font-extrabold text-teal-600">${doctor.consultationFee}</span>
+          <span className="text-lg font-extrabold text-teal-600">৳{Number(doctor.consultationFee).toLocaleString()}</span>
         </div>
         <Link
           href={`/specialists/${doctor._id}`}

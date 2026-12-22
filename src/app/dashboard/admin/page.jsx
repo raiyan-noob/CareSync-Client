@@ -50,7 +50,7 @@ export default function AdminDashboardPage() {
                   <span className="text-xs font-semibold text-base-content/60">Platform Revenue</span>
                   <DollarSign className="w-5 h-5" />
                 </div>
-                <p className="text-3xl font-extrabold">${summary.totalRevenue || 0}</p>
+                <p className="text-3xl font-extrabold">৳{Number(summary.totalRevenue || 0).toLocaleString()}</p>
               </div>
 
               <div className="bg-base-100 border border-base-300 rounded-2xl p-5 shadow-sm">
@@ -91,7 +91,7 @@ export default function AdminDashboardPage() {
                     <p className="text-xs text-base-content/70 mt-1">
                       {spec.bookings} consultation{spec.bookings === 1 ? "" : "s"}
                     </p>
-                    <p className="text-lg font-extrabold text-teal-600 mt-1">${spec.revenue}</p>
+                    <p className="text-lg font-extrabold text-teal-600 mt-1">৳{Number(spec.revenue || 0).toLocaleString()}</p>
                   </div>
                 ))}
               </div>

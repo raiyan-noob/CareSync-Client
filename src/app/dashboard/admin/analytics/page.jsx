@@ -50,7 +50,7 @@ export default function AdminAnalyticsPage() {
                           <span>{m.month || "Current"}</span>
                           <span>
                             {m.transactions} paid •{" "}
-                            <span className="text-teal-600">${m.revenue}</span>
+                            <span className="text-teal-600">৳{Number(m.revenue || 0).toLocaleString()}</span>
                           </span>
                         </div>
                         <div className="w-full bg-base-200 rounded-full h-3 overflow-hidden">

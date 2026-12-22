@@ -150,7 +150,7 @@ export default function PatientAppointmentsPage() {
                     <p className="text-xs font-medium mt-1">
                       {appt.date} | {appt.startTime} – {appt.endTime} |{" "}
                       <span className="text-teal-600 font-semibold">{appt.mode}</span> |{" "}
-                      <span className="font-bold">${appt.fee}</span>
+                      <span className="font-bold">৳{Number(appt.fee).toLocaleString()} BDT</span>
                     </p>
                   </div>
 

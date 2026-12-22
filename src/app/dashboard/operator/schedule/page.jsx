@@ -18,7 +18,7 @@ export default function OperatorSchedulePage() {
     date: tomorrow,
     startTime: "10:00",
     endTime: "10:30",
-    fee: 85,
+    fee: 2000,
     mode: "Online",
   });
 
@@ -80,7 +80,7 @@ export default function OperatorSchedulePage() {
       date: tomorrow,
       startTime: "10:00",
       endTime: "10:30",
-      fee: 85,
+      fee: 2000,
       mode: "Online",
     });
   }
@@ -163,10 +163,11 @@ export default function OperatorSchedulePage() {
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold">Fee (USD)</label>
+              <label className="text-xs font-semibold">Fee (BDT)</label>
               <input
                 type="number"
-                min="1"
+                min="1000"
+                max="5000"
                 required
                 value={form.fee}
                 onChange={(e) => setForm((p) => ({ ...p, fee: Number(e.target.value) }))}
@@ -245,7 +246,7 @@ export default function OperatorSchedulePage() {
                           {slot.mode}
                         </span>
                       </td>
-                      <td className="font-bold">${slot.fee}</td>
+                      <td className="font-bold">৳{Number(slot.fee).toLocaleString()}</td>
                       <td>
                         <span
                           className={`badge badge-sm border-none ${

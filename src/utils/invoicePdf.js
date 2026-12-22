@@ -96,11 +96,11 @@ export function downloadConsultationInvoice(record) {
   const amount = Number(record.amount ?? record.fee ?? 0);
   doc.setFont("helvetica", "normal");
   doc.text(`Specialist Consultation (${record.doctorDepartment || "Medical"})`, 20, y);
-  doc.text(`$${amount.toFixed(2)} USD`, 162, y);
+  doc.text(`BDT ${amount.toLocaleString()}`, 158, y);
   y += 8;
 
   doc.text("Platform Booking & Telehealth Service Fee", 20, y);
-  doc.text("$0.00 USD", 165, y);
+  doc.text("BDT 0", 165, y);
   y += 6;
 
   doc.line(16, y, 194, y);
@@ -110,7 +110,7 @@ export function downloadConsultationInvoice(record) {
   doc.setFont("helvetica", "bold");
   doc.setTextColor(...primaryColor);
   doc.text("Total Paid", 20, y);
-  doc.text(`$${amount.toFixed(2)} USD`, 158, y);
+  doc.text(`BDT ${amount.toLocaleString()}`, 152, y);
 
   // Footer Disclaimer
   doc.setTextColor(100, 116, 139);

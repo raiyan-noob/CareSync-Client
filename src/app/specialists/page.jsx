@@ -174,7 +174,7 @@ function SpecialistsContent() {
             <input
               type="number"
               min="0"
-              placeholder="Min $"
+              placeholder="Min ৳"
               value={filters.minFee}
               onChange={(e) => updateFilter("minFee", e.target.value)}
               className="input input-bordered rounded-xl text-sm w-1/2"
@@ -182,7 +182,7 @@ function SpecialistsContent() {
             <input
               type="number"
               min="0"
-              placeholder="Max $"
+              placeholder="Max ৳"
               value={filters.maxFee}
               onChange={(e) => updateFilter("maxFee", e.target.value)}
               className="input input-bordered rounded-xl text-sm w-1/2"

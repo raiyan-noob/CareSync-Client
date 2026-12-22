@@ -45,7 +45,7 @@ export default function OperatorAnalyticsPage() {
                   <span className="text-xs font-semibold text-base-content/60">Total Revenue</span>
                   <DollarSign className="w-5 h-5" />
                 </div>
-                <p className="text-3xl font-extrabold">${summary.totalRevenue || 0}</p>
+                <p className="text-3xl font-extrabold">৳{Number(summary.totalRevenue || 0).toLocaleString()}</p>
               </div>
 
               <div className="bg-base-100 border border-base-300 rounded-2xl p-5 shadow-sm">
@@ -88,7 +88,7 @@ export default function OperatorAnalyticsPage() {
                           <span>{item.month}</span>
                           <span>
                             {item.appointments} visit{item.appointments === 1 ? "" : "s"} •{" "}
-                            <span className="text-teal-600">${item.revenue}</span>
+                            <span className="text-teal-600">৳{Number(item.revenue || 0).toLocaleString()}</span>
                           </span>
                         </div>
                         <div className="w-full bg-base-200 rounded-full h-3 overflow-hidden">

@@ -97,7 +97,7 @@ export default function AdminDoctorsPage() {
                     </p>
                     <p className="text-xs text-base-content/70">
                       License: <span className="font-mono font-semibold">{doc.licenseNumber}</span> •
-                      Fee: ${doc.consultationFee} • {doc.email}
+                      Fee: ৳{Number(doc.consultationFee).toLocaleString()} BDT • {doc.email}
                     </p>
                   </div>
                 </div>

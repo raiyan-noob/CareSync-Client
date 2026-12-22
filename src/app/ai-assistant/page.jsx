@@ -212,7 +212,7 @@ export default function AiAssistantPage() {
                                     {doc.department} • {doc.location}
                                   </p>
                                   <div className="flex items-center justify-between mt-1 text-[11px]">
-                                    <span className="font-bold text-teal-600">${doc.consultationFee}</span>
+                                    <span className="font-bold text-teal-600">৳{Number(doc.consultationFee).toLocaleString()}</span>
                                     <span className="inline-flex items-center gap-0.5 text-amber-600 font-semibold">
                                       <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
                                       {doc.rating}

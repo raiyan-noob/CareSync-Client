@@ -81,7 +81,7 @@ export default function PatientDashboardPage() {
               <span className="text-xs font-semibold text-base-content/60">Total Paid</span>
               <CreditCard className="w-5 h-5" />
             </div>
-            <p className="text-3xl font-extrabold">${totalSpent.toFixed(0)}</p>
+            <p className="text-3xl font-extrabold">৳{Math.round(totalSpent).toLocaleString()}</p>
           </div>
         </div>
 

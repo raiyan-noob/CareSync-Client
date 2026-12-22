@@ -22,7 +22,7 @@ export default function OperatorDashboardPage() {
     experienceYears: 5,
     clinicName: "",
     location: "",
-    consultationFee: 60,
+    consultationFee: 1500,
     bio: "",
     conditionsTreated: "",
     licenseNumber: "",
@@ -46,7 +46,7 @@ export default function OperatorDashboardPage() {
             experienceYears: d.experienceYears || 5,
             clinicName: d.clinicName || "",
             location: d.location || "",
-            consultationFee: d.consultationFee || 60,
+            consultationFee: d.consultationFee || 1500,
             bio: d.bio || "",
             conditionsTreated: (d.conditionsTreated || []).join(", "),
             licenseNumber: d.licenseNumber || "",
@@ -198,10 +198,11 @@ export default function OperatorDashboardPage() {
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-semibold">Default Consultation Fee (USD)</label>
+                <label className="text-xs font-semibold">Default Consultation Fee (BDT, 1000–5000)</label>
                 <input
                   type="number"
-                  min="1"
+                  min="1000"
+                  max="5000"
                   required
                   value={form.consultationFee}
                   onChange={(e) => setForm((p) => ({ ...p, consultationFee: Number(e.target.value) }))}

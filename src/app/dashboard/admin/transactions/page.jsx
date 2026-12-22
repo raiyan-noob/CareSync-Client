@@ -67,7 +67,7 @@ export default function AdminTransactionsPage() {
                         <div className="font-semibold text-xs">{txn.doctorName}</div>
                         <div className="text-[11px] text-base-content/60">{txn.doctorDepartment}</div>
                       </td>
-                      <td className="font-bold">${Number(txn.amount).toFixed(2)}</td>
+                      <td className="font-bold">৳{Number(txn.amount).toLocaleString()} {txn.currency || "BDT"}</td>
                       <td className="text-xs">{txn.gateway}</td>
                       <td>
                         <StatusBadge status={txn.status} />

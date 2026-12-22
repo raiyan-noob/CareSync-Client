@@ -123,7 +123,7 @@ export default function OperatorPatientsQueuePage() {
                       {appt.patientEmail} {appt.patientPhone ? `• ${appt.patientPhone}` : ""}
                     </p>
                     <p className="text-xs font-medium">
-                      {appt.date} | {appt.startTime} – {appt.endTime} | {appt.mode} | ${appt.fee}
+                      {appt.date} | {appt.startTime} – {appt.endTime} | {appt.mode} | ৳{Number(appt.fee).toLocaleString()} BDT
                     </p>
                   </div>
 

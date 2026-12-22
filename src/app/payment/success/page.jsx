@@ -96,7 +96,7 @@ function PaymentSuccessContent() {
             </div>
             <div className="flex justify-between pt-2 border-t border-base-300">
               <span className="font-bold">Amount Paid</span>
-              <span className="font-extrabold text-emerald-600">${appointment.fee} USD</span>
+              <span className="font-extrabold text-emerald-600">৳{Number(appointment.fee).toLocaleString()} BDT</span>
             </div>
           </div>
         )}

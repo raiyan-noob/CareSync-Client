@@ -269,7 +269,7 @@ export default function SpecialistDetailPage() {
               <div className="text-right">
                 <span className="text-xs text-base-content/60 block">Fee</span>
                 <span className="text-2xl font-extrabold text-teal-600">
-                  ${selectedSlot ? selectedSlot.fee : doctor.consultationFee}
+                  ৳{Number(selectedSlot ? selectedSlot.fee : doctor.consultationFee).toLocaleString()} BDT
                 </span>
               </div>
             </div>
@@ -388,7 +388,7 @@ export default function SpecialistDetailPage() {
               ) : (
                 <>
                   <CreditCard className="w-4 h-4" />
-                  Confirm & Pay ${selectedSlot ? selectedSlot.fee : doctor.consultationFee} via Stripe
+                  Confirm & Pay ৳{Number(selectedSlot ? selectedSlot.fee : doctor.consultationFee).toLocaleString()} BDT via Stripe
                 </>
               )}
             </button>

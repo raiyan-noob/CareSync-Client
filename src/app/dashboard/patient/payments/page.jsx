@@ -69,7 +69,7 @@ export default function PatientPaymentsPage() {
                         <div className="text-base-content/60">{pay.appointmentTime}</div>
                       </td>
                       <td className="font-bold">
-                        ${Number(pay.amount).toFixed(2)} {pay.currency}
+                        ৳{Number(pay.amount).toLocaleString()} {pay.currency || "BDT"}
                       </td>
                       <td>
                         <StatusBadge status={pay.status} />
