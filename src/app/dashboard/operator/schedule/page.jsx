@@ -163,11 +163,10 @@ export default function OperatorSchedulePage() {
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold">Fee (BDT, 500–5000)</label>
+              <label className="text-xs font-semibold">Fee (BDT)</label>
               <input
                 type="number"
-                min="500"
-                max="5000"
+                min="0"
                 required
                 value={form.fee}
                 onChange={(e) => setForm((p) => ({ ...p, fee: Number(e.target.value) }))}
