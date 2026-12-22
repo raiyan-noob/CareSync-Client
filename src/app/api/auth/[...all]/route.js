@@ -11,16 +11,10 @@ export async function GET(request) {
 
 export async function POST(request) {
   try {
-    const response = await handler.POST(request);
-    if (response.status >= 500) {
-      const cloned = await response.clone().text().catch(() => "");
-      console.error("BetterAuth POST 500:", request.url, cloned);
-    }
-    return response;
+    return await handler.POST(request);
   } catch (error) {
-    console.error("BetterAuth POST exception:", error);
     return Response.json(
-      { message: error?.message || "Authentication server error" },
+      { message: error?.message || "Authentication server error", stack: error?.stack },
       { status: 500 }
     );
   }

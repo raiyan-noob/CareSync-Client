@@ -17,6 +17,8 @@ if (!globalForMongo._careSyncMongoClient || globalForMongo._careSyncMongoUri !==
 }
 
 const client = globalForMongo._careSyncMongoClient;
+// Warm up connection pool immediately
+client.connect().catch(() => {});
 const db = client.db(dbName);
 
 export const auth = betterAuth({
