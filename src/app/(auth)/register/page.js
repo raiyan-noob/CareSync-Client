@@ -5,8 +5,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { HeartPulse, User, Mail, Lock, Image as ImageIcon, Upload, CheckCircle2, XCircle } from "lucide-react";
+import { motion } from "framer-motion";
 import { useAuth } from "@/context/AuthContext";
 import { uploadImageToImgBB } from "@/utils/imgbb";
+import { AmbientBackground } from "@/components/common/MotionPrimitives";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -67,8 +69,14 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-lg bg-base-100 border border-base-300 rounded-3xl shadow-lg p-8 space-y-6">
+    <div className="relative overflow-hidden min-h-[82vh] flex items-center justify-center px-4 py-12">
+      <AmbientBackground variant="page" />
+      <motion.div
+        initial={{ opacity: 0, y: 20, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.45, ease: "easeOut" }}
+        className="w-full max-w-lg glass-surface border border-base-300 rounded-3xl shadow-xl p-8 space-y-6"
+      >
         <div className="text-center space-y-2">
           <div className="w-12 h-12 rounded-2xl bg-teal-600 text-white flex items-center justify-center mx-auto">
             <HeartPulse className="w-6 h-6" />
@@ -237,7 +245,7 @@ export default function RegisterPage() {
             Sign in
           </Link>
         </p>
-      </div>
+      </motion.div>
     </div>
   );
 }

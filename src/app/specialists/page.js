@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal, RotateCcw, ChevronLeft, ChevronRight } from "lucide-react";
 import { apiRequest } from "@/lib/api";
 import DoctorCard from "@/components/specialists/DoctorCard";
+import { AmbientBackground, FadeInUp, StaggerContainer, StaggerItem } from "@/components/common/MotionPrimitives";
 
 function SpecialistsContent() {
   const searchParams = useSearchParams();
@@ -90,26 +91,28 @@ function SpecialistsContent() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-teal-600">
-            Verified Specialist Directory
-          </span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold mt-1">Find Your Medical Specialist</h1>
-          <p className="text-sm text-base-content/70 mt-1">
-            Filter verified doctors by department, location, and consultation fee with instant booking.
-          </p>
-        </div>
-        <div className="text-sm font-medium text-base-content/70">
-          Showing <span className="font-bold text-base-content">{doctors.length}</span> of{" "}
-          <span className="font-bold text-teal-600">{pagination.total}</span> verified specialists
-        </div>
-      </div>
+    <div className="relative overflow-hidden">
+      <AmbientBackground variant="page" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+        {/* Header */}
+        <FadeInUp className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-wider text-teal-600">
+              Verified Specialist Directory
+            </span>
+            <h1 className="text-3xl sm:text-4xl font-extrabold mt-1">Find Your Medical Specialist</h1>
+            <p className="text-sm text-base-content/70 mt-1">
+              Filter verified doctors by department, location, and consultation fee with instant booking.
+            </p>
+          </div>
+          <div className="text-sm font-medium text-base-content/70">
+            Showing <span className="font-bold text-base-content">{doctors.length}</span> of{" "}
+            <span className="font-bold text-teal-600">{pagination.total}</span> verified specialists
+          </div>
+        </FadeInUp>
 
-      {/* Filter Bar */}
-      <div className="bg-base-100 border border-base-300 rounded-2xl p-5 shadow-sm space-y-4">
+        {/* Filter Bar */}
+        <div className="glass-surface border border-base-300 rounded-2xl p-5 shadow-md space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-bold flex items-center gap-2">
             <SlidersHorizontal className="w-4 h-4 text-teal-600" />
@@ -222,11 +225,13 @@ function SpecialistsContent() {
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {doctors.map((doctor) => (
-              <DoctorCard key={doctor._id} doctor={doctor} />
+              <StaggerItem key={doctor._id} className="h-full">
+                <DoctorCard doctor={doctor} />
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
 
           {/* Server-Side Pagination Controls */}
           {pagination.totalPages > 1 && (
@@ -254,6 +259,7 @@ function SpecialistsContent() {
           )}
         </>
       )}
+      </div>
     </div>
   );
 }
