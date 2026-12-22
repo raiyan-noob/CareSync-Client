@@ -9,18 +9,25 @@ dns.setServers(["8.8.8.8", "1.1.1.1"]);
 const mongoUri = process.env.MONGODB_URI || "mongodb://localhost:27017";
 const dbName = process.env.MONGODB_DB_NAME || "CareSync";
 
-// Reuse MongoClient across hot reloads in Next.js dev mode
+// Reuse MongoClient across hot reloads in Next.js dev mode (recreate if URI changed)
 const globalForMongo = globalThis;
-const client = globalForMongo._careSyncMongoClient || new MongoClient(mongoUri);
-if (!globalForMongo._careSyncMongoClient) {
-  globalForMongo._careSyncMongoClient = client;
+if (!globalForMongo._careSyncMongoClient || globalForMongo._careSyncMongoUri !== mongoUri) {
+  globalForMongo._careSyncMongoClient = new MongoClient(mongoUri);
+  globalForMongo._careSyncMongoUri = mongoUri;
 }
 
+const client = globalForMongo._careSyncMongoClient;
 const db = client.db(dbName);
 
 export const auth = betterAuth({
   secret: process.env.BETTER_AUTH_SECRET,
   baseURL: process.env.BETTER_AUTH_URL || process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
+  trustedOrigins: [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    process.env.NEXT_PUBLIC_APP_URL,
+    process.env.BETTER_AUTH_URL,
+  ].filter(Boolean),
   emailAndPassword: {
     enabled: true,
     minPasswordLength: 6,

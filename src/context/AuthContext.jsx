@@ -163,10 +163,24 @@ export function AuthProvider({ children }) {
    * Google OAuth Login via BetterAuth
    */
   async function loginWithGoogle() {
-    await authClient.signIn.social({
-      provider: "google",
-      callbackURL: "/",
-    });
+    try {
+      const res = await authClient.signIn.social({
+        provider: "google",
+        callbackURL: "/",
+      });
+
+      if (res?.error) {
+        toast.error(res.error.message || "Google sign-in failed. Please try again.");
+        return;
+      }
+
+      if (res?.data?.url) {
+        window.location.href = res.data.url;
+      }
+    } catch (error) {
+      console.error("Google sign-in error:", error);
+      toast.error(error?.message || "Could not connect to Google sign-in.");
+    }
   }
 
   /**
