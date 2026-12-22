@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { apiRequest } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
+import { CareSyncLoader } from "@/components/common/LoadingUI";
 
 export default function SpecialistDetailPage() {
   const { id } = useParams();
@@ -111,11 +112,7 @@ export default function SpecialistDetailPage() {
   }
 
   if (loading) {
-    return (
-      <div className="max-w-6xl mx-auto px-4 py-16 text-center">
-        <span className="loading loading-spinner loading-lg text-teal-600" />
-      </div>
-    );
+    return <CareSyncLoader label="Loading specialist profile & open slots..." fullScreen />;
   }
 
   if (!doctor) {

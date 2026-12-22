@@ -6,6 +6,7 @@ import { Heart } from "lucide-react";
 import PatientLayout from "@/components/dashboard/patient/PatientLayout";
 import DoctorCard from "@/components/specialists/DoctorCard";
 import { apiRequest } from "@/lib/api";
+import { DoctorCardSkeleton } from "@/components/common/LoadingUI";
 
 export default function PatientWishlistPage() {
   const [savedDoctors, setSavedDoctors] = useState([]);
@@ -31,10 +32,7 @@ export default function PatientWishlistPage() {
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="skeleton h-60 rounded-2xl" />
-            <div className="skeleton h-60 rounded-2xl" />
-          </div>
+          <DoctorCardSkeleton count={2} />
         ) : savedDoctors.length === 0 ? (
           <div className="bg-base-100 border border-base-300 rounded-2xl p-10 text-center space-y-3">
             <p className="font-bold">No saved specialists yet</p>

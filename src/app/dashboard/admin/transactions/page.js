@@ -5,6 +5,7 @@ import { Receipt } from "lucide-react";
 import AdminLayout from "@/components/dashboard/admin/AdminLayout";
 import StatusBadge from "@/components/common/StatusBadge";
 import { apiRequest } from "@/lib/api";
+import { TableSkeleton } from "@/components/common/LoadingUI";
 
 export default function AdminTransactionsPage() {
   const [transactions, setTransactions] = useState([]);
@@ -31,9 +32,7 @@ export default function AdminTransactionsPage() {
 
         <div className="bg-base-100 border border-base-300 rounded-2xl overflow-hidden shadow-sm">
           {loading ? (
-            <div className="p-8 text-center">
-              <span className="loading loading-spinner text-teal-600" />
-            </div>
+            <TableSkeleton rows={5} />
           ) : transactions.length === 0 ? (
             <div className="p-10 text-center text-sm text-base-content/60">
               No payment transactions recorded yet.

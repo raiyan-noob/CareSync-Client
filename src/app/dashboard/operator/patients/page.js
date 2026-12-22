@@ -7,6 +7,7 @@ import OperatorLayout from "@/components/dashboard/operator/OperatorLayout";
 import StatusBadge from "@/components/common/StatusBadge";
 import { apiRequest } from "@/lib/api";
 import { downloadPrescriptionPdf } from "@/utils/invoicePdf";
+import { TableSkeleton } from "@/components/common/LoadingUI";
 
 export default function OperatorPatientsQueuePage() {
   const [appointments, setAppointments] = useState([]);
@@ -91,11 +92,7 @@ export default function OperatorPatientsQueuePage() {
         </div>
 
         {loading ? (
-          <div className="space-y-3">
-            {[1, 2, 3].map((n) => (
-              <div key={n} className="skeleton h-36 rounded-2xl" />
-            ))}
-          </div>
+          <TableSkeleton rows={4} />
         ) : appointments.length === 0 ? (
           <div className="bg-base-100 border border-base-300 rounded-2xl p-10 text-center text-sm text-base-content/60">
             No scheduled patients in your queue yet.

@@ -14,6 +14,7 @@ import {
 import AdminLayout from "@/components/dashboard/admin/AdminLayout";
 import StatusBadge from "@/components/common/StatusBadge";
 import { apiRequest } from "@/lib/api";
+import { TableSkeleton } from "@/components/common/LoadingUI";
 
 export default function AdminDoctorsPage() {
   const [doctors, setDoctors] = useState([]);
@@ -62,11 +63,7 @@ export default function AdminDoctorsPage() {
         </div>
 
         {loading ? (
-          <div className="space-y-3">
-            {[1, 2, 3].map((n) => (
-              <div key={n} className="skeleton h-32 rounded-2xl" />
-            ))}
-          </div>
+          <TableSkeleton rows={5} />
         ) : (
           <div className="space-y-4">
             {doctors.map((doc) => (

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { CheckCircle2, Download, CalendarCheck, AlertCircle } from "lucide-react";
 import { apiRequest } from "@/lib/api";
 import { downloadConsultationInvoice } from "@/utils/invoicePdf";
+import { CareSyncLoader } from "@/components/common/LoadingUI";
 
 function PaymentSuccessContent() {
   const searchParams = useSearchParams();
@@ -34,10 +35,10 @@ function PaymentSuccessContent() {
 
   if (loading) {
     return (
-      <div className="min-h-[65vh] flex flex-col items-center justify-center gap-3 px-4">
-        <span className="loading loading-spinner loading-lg text-teal-600" />
-        <p className="text-sm font-medium">Confirming your Stripe payment and booking slot...</p>
-      </div>
+      <CareSyncLoader
+        label="Confirming your Stripe payment and locking your slot..."
+        fullScreen
+      />
     );
   }
 
@@ -124,13 +125,7 @@ function PaymentSuccessContent() {
 
 export default function PaymentSuccessPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-[60vh] flex items-center justify-center">
-          <span className="loading loading-spinner loading-lg text-teal-600" />
-        </div>
-      }
-    >
+    <Suspense fallback={<CareSyncLoader label="Loading receipt..." fullScreen />}>
       <PaymentSuccessContent />
     </Suspense>
   );

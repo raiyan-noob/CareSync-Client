@@ -6,6 +6,7 @@ import { Search, SlidersHorizontal, RotateCcw, ChevronLeft, ChevronRight } from 
 import { apiRequest } from "@/lib/api";
 import DoctorCard from "@/components/specialists/DoctorCard";
 import { AmbientBackground, FadeInUp, StaggerContainer, StaggerItem } from "@/components/common/MotionPrimitives";
+import { CareSyncLoader, DoctorCardSkeleton } from "@/components/common/LoadingUI";
 
 function SpecialistsContent() {
   const searchParams = useSearchParams();
@@ -204,11 +205,7 @@ function SpecialistsContent() {
 
       {/* Results Grid */}
       {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[1, 2, 3, 4, 5, 6].map((n) => (
-            <div key={n} className="skeleton h-64 rounded-2xl" />
-          ))}
-        </div>
+        <DoctorCardSkeleton count={6} />
       ) : doctors.length === 0 ? (
         <div className="bg-base-100 border border-base-300 rounded-2xl p-12 text-center space-y-3">
           <p className="text-lg font-bold">No matching specialists found</p>
@@ -266,13 +263,7 @@ function SpecialistsContent() {
 
 export default function SpecialistsPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="max-w-7xl mx-auto px-4 py-16 text-center">
-          <span className="loading loading-spinner loading-lg text-teal-600" />
-        </div>
-      }
-    >
+    <Suspense fallback={<CareSyncLoader label="Loading specialists directory..." fullScreen />}>
       <SpecialistsContent />
     </Suspense>
   );

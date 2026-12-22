@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { CalendarPlus, Clock, Edit3, Trash2, Check, X } from "lucide-react";
 import OperatorLayout from "@/components/dashboard/operator/OperatorLayout";
 import { apiRequest } from "@/lib/api";
+import { TableSkeleton } from "@/components/common/LoadingUI";
 
 export default function OperatorSchedulePage() {
   const [slots, setSlots] = useState([]);
@@ -205,9 +206,7 @@ export default function OperatorSchedulePage() {
         {/* Slots Table */}
         <div className="bg-base-100 border border-base-300 rounded-2xl overflow-hidden shadow-sm">
           {loading ? (
-            <div className="p-8 text-center">
-              <span className="loading loading-spinner text-teal-600" />
-            </div>
+            <TableSkeleton rows={4} />
           ) : slots.length === 0 ? (
             <div className="p-10 text-center text-sm text-base-content/60">
               No consultation slots scheduled yet. Create your first slot above!

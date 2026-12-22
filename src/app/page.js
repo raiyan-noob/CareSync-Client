@@ -33,6 +33,10 @@ import {
   StaggerContainer,
   StaggerItem,
 } from "@/components/common/MotionPrimitives";
+import {
+  DepartmentCardSkeleton,
+  DoctorCardSkeleton,
+} from "@/components/common/LoadingUI";
 
 const DEPARTMENT_ICONS = {
   HeartPulse,
@@ -323,7 +327,10 @@ export default function HomePage() {
             </Link>
           </FadeInUp>
 
-          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {loadingData ? (
+            <DepartmentCardSkeleton count={6} />
+          ) : (
+            <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {departments.map((dept) => {
               const IconComponent = DEPARTMENT_ICONS[dept.icon] || Stethoscope;
               return (
@@ -364,7 +371,8 @@ export default function HomePage() {
                 </StaggerItem>
               );
             })}
-          </StaggerContainer>
+            </StaggerContainer>
+          )}
         </div>
       </section>
 
@@ -392,11 +400,7 @@ export default function HomePage() {
           </FadeInUp>
 
           {loadingData ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[1, 2, 3].map((n) => (
-                <div key={n} className="skeleton h-64 rounded-2xl" />
-              ))}
-            </div>
+            <DoctorCardSkeleton count={6} />
           ) : (
             <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {featuredDoctors.map((doc) => (

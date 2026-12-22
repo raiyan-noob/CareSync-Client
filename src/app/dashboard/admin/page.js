@@ -5,6 +5,7 @@ import Link from "next/link";
 import { DollarSign, Users, CalendarCheck, ShieldAlert, ArrowRight } from "lucide-react";
 import AdminLayout from "@/components/dashboard/admin/AdminLayout";
 import { apiRequest } from "@/lib/api";
+import { StatCardsSkeleton } from "@/components/common/LoadingUI";
 
 export default function AdminDashboardPage() {
   const [analytics, setAnalytics] = useState(null);
@@ -39,11 +40,7 @@ export default function AdminDashboardPage() {
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {[1, 2, 3, 4].map((n) => (
-              <div key={n} className="skeleton h-28 rounded-2xl" />
-            ))}
-          </div>
+          <StatCardsSkeleton count={4} />
         ) : (
           <>
             {/* Platform KPIs */}

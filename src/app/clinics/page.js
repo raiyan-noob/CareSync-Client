@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Building2, MapPin, Stethoscope, ArrowRight, ShieldCheck } from "lucide-react";
 import { apiRequest } from "@/lib/api";
+import { DepartmentCardSkeleton } from "@/components/common/LoadingUI";
 
 const PARTNER_CLINICS = [
   {
@@ -74,11 +75,7 @@ export default function ClinicsPage() {
         </h2>
 
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {[1, 2, 3].map((n) => (
-              <div key={n} className="skeleton h-44 rounded-2xl" />
-            ))}
-          </div>
+          <DepartmentCardSkeleton count={6} />
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {departments.map((dept) => (
