@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   HeartPulse,
   Menu,
@@ -64,13 +65,17 @@ export default function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 bg-base-100/90 backdrop-blur-md border-b border-base-300">
+    <header className="sticky top-0 z-50 bg-base-100/85 backdrop-blur-lg border-b border-base-300/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        {/* Brand Logo */}
+        {/* Brand Logo with subtle spring hover */}
         <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-          <div className="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center shadow-sm group-hover:bg-teal-700 transition-colors">
+          <motion.div
+            whileHover={{ scale: 1.08, rotate: -4 }}
+            whileTap={{ scale: 0.95 }}
+            className="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-emerald-600 text-white flex items-center justify-center shadow-md shadow-teal-600/20"
+          >
             <HeartPulse className="w-6 h-6" />
-          </div>
+          </motion.div>
           <div>
             <span className="text-xl font-extrabold tracking-tight text-base-content">
               Care<span className="text-teal-600">Sync</span>
@@ -81,7 +86,7 @@ export default function Navbar() {
           </div>
         </Link>
 
-        {/* Desktop Nav Links */}
+        {/* Desktop Nav Links with Smooth Sliding Active Pill */}
         <nav className="hidden lg:flex items-center gap-1">
           {NAV_LINKS.map((item) => {
             const isActive =
@@ -90,12 +95,19 @@ export default function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5 ${
+                className={`relative px-3.5 py-2 rounded-xl text-sm font-medium transition-colors flex items-center gap-1.5 ${
                   isActive
-                    ? "bg-teal-600/10 text-teal-600 font-semibold"
-                    : "text-base-content/80 hover:bg-base-200 hover:text-base-content"
+                    ? "text-teal-600 font-semibold"
+                    : "text-base-content/80 hover:text-base-content"
                 }`}
               >
+                {isActive && (
+                  <motion.span
+                    layoutId="caresync-active-nav"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    className="absolute inset-0 rounded-xl bg-teal-600/10 border border-teal-600/20 -z-10"
+                  />
+                )}
                 {item.highlight && <Sparkles className="w-4 h-4 text-teal-600" />}
                 {item.label}
               </Link>
@@ -105,16 +117,22 @@ export default function Navbar() {
 
         {/* Right Controls */}
         <div className="flex items-center gap-2.5">
-          {/* Theme Toggle */}
-          <button
+          {/* Animated Theme Toggle */}
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.9, rotate: 20 }}
             onClick={toggleTheme}
             aria-label="Toggle color theme"
             className="btn btn-ghost btn-circle btn-sm"
             title={theme === "light" ? "Switch to Dark Mode" : "Switch to Light Mode"}
           >
-            {theme === "light" ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-amber-400" />}
-          </button>
+            {theme === "light" ? (
+              <Moon className="w-4 h-4" />
+            ) : (
+              <Sun className="w-4 h-4 text-amber-400" />
+            )}
+          </motion.button>
 
           {loading ? (
             <span className="loading loading-spinner loading-sm text-teal-600" />
@@ -123,7 +141,7 @@ export default function Navbar() {
               <div
                 tabIndex={0}
                 role="button"
-                className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-full border border-base-300 hover:border-teal-500 transition-colors cursor-pointer bg-base-100"
+                className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-full border border-base-300 hover:border-teal-500 transition-colors cursor-pointer bg-base-100 shadow-xs"
               >
                 <img
                   src={
@@ -183,12 +201,12 @@ export default function Navbar() {
             </div>
           ) : (
             <div className="hidden sm:flex items-center gap-2">
-              <Link href="/login" className="btn btn-ghost btn-sm rounded-lg font-semibold">
+              <Link href="/login" className="btn btn-ghost btn-sm rounded-xl font-semibold">
                 Login
               </Link>
               <Link
                 href="/register"
-                className="btn btn-sm rounded-lg bg-teal-600 hover:bg-teal-700 text-white border-none font-semibold px-4"
+                className="btn btn-sm rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white border-none font-semibold px-4 shadow-sm"
               >
                 Register
               </Link>
@@ -207,45 +225,55 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Menu */}
-      {mobileOpen && (
-        <div className="lg:hidden border-t border-base-300 bg-base-100 px-4 py-4 space-y-2 shadow-lg">
-          {NAV_LINKS.map((item) => {
-            const isActive =
-              item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className={`block px-3.5 py-2.5 rounded-lg text-sm font-medium ${
-                  isActive ? "bg-teal-600/10 text-teal-600 font-semibold" : "hover:bg-base-200"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-          {!user && (
-            <div className="pt-2 border-t border-base-200 flex gap-2">
-              <Link
-                href="/login"
-                onClick={() => setMobileOpen(false)}
-                className="btn btn-outline btn-sm flex-1 rounded-lg"
-              >
-                Login
-              </Link>
-              <Link
-                href="/register"
-                onClick={() => setMobileOpen(false)}
-                className="btn btn-sm flex-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white border-none"
-              >
-                Register
-              </Link>
+      {/* Animated Mobile Menu */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2 }}
+            className="lg:hidden overflow-hidden border-t border-base-300 bg-base-100/95 backdrop-blur-md shadow-lg"
+          >
+            <div className="px-4 py-4 space-y-2">
+              {NAV_LINKS.map((item) => {
+                const isActive =
+                  item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`block px-3.5 py-2.5 rounded-xl text-sm font-medium ${
+                      isActive ? "bg-teal-600/10 text-teal-600 font-semibold" : "hover:bg-base-200"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+              {!user && (
+                <div className="pt-2 border-t border-base-200 flex gap-2">
+                  <Link
+                    href="/login"
+                    onClick={() => setMobileOpen(false)}
+                    className="btn btn-outline btn-sm flex-1 rounded-xl"
+                  >
+                    Login
+                  </Link>
+                  <Link
+                    href="/register"
+                    onClick={() => setMobileOpen(false)}
+                    className="btn btn-sm flex-1 rounded-xl bg-teal-600 hover:bg-teal-700 text-white border-none"
+                  >
+                    Register
+                  </Link>
+                </div>
+              )}
             </div>
-          )}
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
