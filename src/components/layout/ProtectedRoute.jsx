@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import { CareSyncLoader } from "@/components/common/LoadingUI";
 
 /**
  * Protects private routes and dashboards by role.
@@ -32,12 +33,7 @@ export default function ProtectedRoute({ children, allowedRoles = [] }) {
   }, [user, loading, allowedRoles, router]);
 
   if (loading || !user) {
-    return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3">
-        <span className="loading loading-spinner loading-lg text-teal-600" />
-        <p className="text-sm text-base-content/60">Verifying your CareSync session...</p>
-      </div>
-    );
+    return <CareSyncLoader label="Verifying your CareSync session..." fullScreen />;
   }
 
   if (allowedRoles.length > 0 && !allowedRoles.includes(user.role)) {

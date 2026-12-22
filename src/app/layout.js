@@ -3,6 +3,7 @@ import { AuthProvider } from "@/context/AuthContext";
 import { ThemeProvider } from "@/context/ThemeContext";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { TopRouteProgress } from "@/components/common/LoadingUI";
 import "./globals.css";
 
 export const metadata = {
@@ -17,6 +18,7 @@ export default function RootLayout({ children }) {
       <body className="font-sans min-h-screen flex flex-col">
         <ThemeProvider>
           <AuthProvider>
+            <TopRouteProgress />
             <Navbar />
             <main className="flex-1">{children}</main>
             <Footer />
