@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className="bg-base-200 border-t border-base-300 text-base-content mt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Brand & Mission */}
           <div className="space-y-3">
             <Link href="/" className="flex items-center gap-2.5">
@@ -34,6 +34,17 @@ export default function Footer() {
               <li><Link href="/clinics" className="hover:text-teal-600">Clinics & Departments</Link></li>
               <li><Link href="/how-it-works" className="hover:text-teal-600">How CareSync Works</Link></li>
               <li><Link href="/ai-assistant" className="hover:text-teal-600">AI Health Assistant</Link></li>
+            </ul>
+          </div>
+
+          {/* Company & Support */}
+          <div>
+            <h3 className="font-bold text-sm uppercase tracking-wider mb-3">Company</h3>
+            <ul className="space-y-2 text-sm text-base-content/75">
+              <li><Link href="/about" className="hover:text-teal-600">About Us</Link></li>
+              <li><Link href="/contact" className="hover:text-teal-600">Contact & Support</Link></li>
+              <li><Link href="/register" className="hover:text-teal-600">Join as a Specialist</Link></li>
+              <li><Link href="/login" className="hover:text-teal-600">Patient Portal</Link></li>
             </ul>
           </div>
 
